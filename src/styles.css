@@ -1,0 +1,175 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-bronze: var(--bronze);
+  --color-bronze-deep: var(--bronze-deep);
+  --color-cream: var(--cream);
+}
+
+/* ─── Light theme: all oklch() replaced with hex equivalents ─── */
+:root {
+  --radius: 0.5rem;
+
+  --background:        #f7f1e8;
+  --foreground:        #2c2010;
+
+  --card:              #faf5ee;
+  --card-foreground:   #2c2010;
+  --popover:           #faf5ee;
+  --popover-foreground:#2c2010;
+
+  --primary:           #5a3a14;
+  --primary-foreground:#f7f1e8;
+
+  --secondary:         #ede3d0;
+  --secondary-foreground:#3e2c10;
+
+  --muted:             #eae0cc;
+  --muted-foreground:  #7a6840;
+
+  --accent:            #c49328;
+  --accent-foreground: #1e1200;
+
+  --destructive:       #8b2200;
+  --destructive-foreground:#fdf9f2;
+
+  --success:           #2d6830;
+  --success-foreground:#fdf9f2;
+
+  --warning:           #c49328;
+  --warning-foreground:#1e1200;
+
+  --border:            #d0bc96;
+  --input:             #d8c8a0;
+  --ring:              #8b5e28;
+
+  --bronze:            #8b5e28;
+  --bronze-deep:       #4a2e0c;
+  --cream:             #f7f1e8;
+}
+
+/* ─── Dark theme ─── */
+.dark {
+  --background:        #28201a;
+  --foreground:        #ede8de;
+
+  --card:              #342820;
+  --card-foreground:   #ede8de;
+  --popover:           #342820;
+  --popover-foreground:#ede8de;
+
+  --primary:           #d4a84a;
+  --primary-foreground:#1a1000;
+
+  --secondary:         #3c2e1e;
+  --secondary-foreground:#ede8de;
+
+  --muted:             #3a2c1c;
+  --muted-foreground:  #b0985c;
+
+  --accent:            #c49328;
+  --accent-foreground: #1a1000;
+
+  --destructive:       #b03410;
+  --destructive-foreground:#fdf9f2;
+
+  --success:           #3a803c;
+  --success-foreground:#fdf9f2;
+
+  --warning:           #c8a83c;
+  --warning-foreground:#1a1000;
+
+  --border:            #4a3820;
+  --input:             #443418;
+  --ring:              #b08038;
+
+  --bronze:            #b08038;
+  --bronze-deep:       #603c18;
+  --cream:             #ede8de;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    /* Gradient uses plain rgba — no oklch/lab */
+    background-image:
+      radial-gradient(circle at 10% 0%,  rgba(196,147, 40, 0.20) 0, transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(196,147, 40, 0.14) 0, transparent 35%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, .font-serif { font-family: var(--font-serif); letter-spacing: -0.01em; }
+}
+
+/* ─── Hide Lovable badge ─── */
+[data-lovable-badge],
+a[href*="lovable.dev"] { display: none !important; }
+
+/* ─── Print styles ─── */
+@media print {
+  html, body {
+    background: #fff !important;
+    background-image: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .no-print,
+  header, nav, footer, button,
+  [role="navigation"], [role="toolbar"] { display: none !important; }
+
+  .print-only { display: block !important; }
+  .print-only:first-child { page-break-before: avoid; break-before: avoid; }
+  .print-only           { page-break-inside: avoid; break-inside: avoid; }
+
+  .thermal-crisp,
+  .thermal-crisp * {
+    color: #000 !important;
+    background: #fff !important;
+    font-weight: 700 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    -webkit-font-smoothing: none !important;
+  }
+}
+
+/* Hidden by default on screen (print media rule above overrides) */
+.print-only { display: none; }
